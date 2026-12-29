@@ -34,12 +34,12 @@ variable "fw_ip_set" {
   description = "The source IP CIDR blocks for firewall."
 }
 
-variable "custom_fw_https_endpoints" {
+variable "firewall_https_endpoints" {
   type = list(string)
   default = []
   description = "Additional https internet endpoints for firewall."
 }
-variable "custom_fw_http_endpoints" {
+variable "firewall_http_endpoints" {
   type = list(string)
   default = []
   description = "Additional http internet endpoints for firewall."

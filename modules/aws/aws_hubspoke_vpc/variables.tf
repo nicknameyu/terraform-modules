@@ -79,6 +79,16 @@ variable "nat_name" {
   default = ""
   description = "Name of NAT Gateway for HUB VPC."
 }
+variable "firewall_https_endpoints" {
+  type = list(string)
+  description = "Firewall endpont rules for https."
+  default = []
+}
+variable "firewall_http_endpoints" {
+  type = list(string)
+  description = "Firewall endpont rules for http."
+  default = []
+}
 
 ########### Custom DNS configuration ###########
 variable "custom_dns" {

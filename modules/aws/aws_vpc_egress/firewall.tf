@@ -1,23 +1,6 @@
 # Create firewall
 ##################### Firewall ######################
-## Standard rule group is for IP based communication. 
-## This is for inbound access from internet to public subnets if the public subnet is subject to firewall control. 
-## Currently, no actual rule defined in this group, because public subnets are not subject to firewall control in current design.
-# resource "aws_networkfirewall_rule_group" "fw_standard_rg" {
-#   count    = var.firewall_name == "" ? 0:1
-#   capacity = 100
-#   name     = "${var.firewall_name}-standard-rulegroup"
-#   type     = "STATEFUL"
-  
-#   rule_group {
-#     stateful_rule_options {
-#       rule_order = "STRICT_ORDER"
-#     }
-#     rules_source {
-#     }
-#   }
-#   tags = var.tags
-# }
+
 ## Https rule group is for domain based firewall rules. It is outbound traffic from private subnets to internet.
 resource "aws_networkfirewall_rule_group" "https" {
   count    = var.firewall_name == "" ? 0:1
@@ -41,7 +24,7 @@ resource "aws_networkfirewall_rule_group" "https" {
       rules_source_list {
         generated_rules_type = "ALLOWLIST"
         target_types = ["TLS_SNI"]
-        targets = local.fw_https_ep
+        targets = var.firewall_https_endpoints
       }
     }
 
@@ -71,7 +54,7 @@ resource "aws_networkfirewall_rule_group" "http" {
       rules_source_list {
         generated_rules_type = "ALLOWLIST"
         target_types = ["HTTP_HOST"]
-        targets = local.fw_http_ep
+        targets = var.firewall_http_endpoints
       }
     }
 
