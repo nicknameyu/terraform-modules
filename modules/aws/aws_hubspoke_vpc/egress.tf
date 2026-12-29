@@ -11,5 +11,8 @@ module "egress" {
   pvt_subnets     = module.hub_vpc.private_subnets
   fw_ip_set       = [var.hub_vpc.cidr, var.spoke_vpc.cidr]
   tags            = var.tags
+
+  firewall_https_endpoints = var.firewall_https_endpoints
+  firewall_http_endpoints  = var.firewall_http_endpoints
 }
 
